@@ -1,0 +1,14 @@
+# Base de datos local
+inventario.db
+inventario.db-*
+
+# Archivos generados por Python
+__pycache__/
+*.pyc
+
+# Entorno virtual y configuración privada
+.venv/
+.env
+
+# Archivos de macOS
+.DS_Store
