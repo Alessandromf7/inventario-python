@@ -1,0 +1,60 @@
+# Sistema de Gestión de Inventario
+
+Aplicación de gestión de inventario desarrollada en Python
+con persistencia de datos mediante SQLite.
+
+El sistema permite administrar productos y controlar las
+entradas y salidas de existencias desde la terminal.
+
+## Funcionalidades
+
+- Registro de productos.
+- Consulta de productos y existencias.
+- Registro de entradas de inventario.
+- Registro de salidas de inventario.
+- Validación de datos ingresados.
+- Prevención de existencias negativas.
+- Almacenamiento persistente de datos.
+
+## Tecnologías utilizadas
+
+- Python
+- SQLite
+- Git
+- GitHub
+
+## Requisitos
+
+- Python 3
+
+No requiere dependencias externas.
+
+## Instalación
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/Alessandromf7/inventario-python.git
+cd inventario-python
+```
+
+Ejecutar la aplicación:
+
+```bash
+python3 app.py
+```
+
+La base de datos se crea automáticamente al iniciar
+la aplicación.
+
+## Próximas mejoras
+
+- Edición y eliminación de productos.
+- Historial de movimientos.
+- Interfaz web con Flask.
+- Pruebas automatizadas.
+- Integración con Docker.
+
+## Estado del proyecto
+
+En desarrollo.
