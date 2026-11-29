@@ -17,6 +17,11 @@ entradas y salidas de existencias desde la terminal.
 - Almacenamiento persistente de datos.
 - Edición de productos existentes.
 - Eliminación de productos con confirmación.
+- Historial de entradas y salidas de inventario.
+- Registro automático de fecha y hora de movimientos.
+- Registro automático del stock inicial.
+- Conservación del historial de productos eliminados.
+- Consistencia de datos mediante transacciones SQL.
 
 ## Tecnologías utilizadas
 
@@ -51,7 +56,6 @@ la aplicación.
 
 ## Próximas mejoras
 
-- Historial de movimientos.
 - Interfaz web con Flask.
 - Pruebas automatizadas.
 - Integración con Docker.

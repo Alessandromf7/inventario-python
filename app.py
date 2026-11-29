@@ -2,6 +2,8 @@ import sqlite3
 
 conexion = sqlite3.connect("inventario.db")
 
+conexion.execute("PRAGMA foreign_keys = ON")
+
 conexion.execute("""
     CREATE TABLE IF NOT EXISTS productos (
         id INTEGER PRIMARY KEY,
@@ -9,6 +11,20 @@ conexion.execute("""
         stock INTEGER NOT NULL CHECK(stock >= 0)
     )
 """)
+
+conexion.execute("""
+    CREATE TABLE IF NOT EXISTS movimientos (
+        id INTEGER PRIMARY KEY,
+        producto_id INTEGER,
+        producto_nombre TEXT NOT NULL,
+        tipo TEXT NOT NULL CHECK(tipo IN ('entrada', 'salida')),
+        cantidad INTEGER NOT NULL CHECK(cantidad > 0),
+        fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (producto_id) REFERENCES productos(id)
+            ON DELETE SET NULL
+    )
+""")
+
 conexion.commit()
 
 
@@ -26,13 +42,24 @@ def registrar_producto():
         return
 
     with conexion:
-        conexion.execute(
+        cursor = conexion.execute(
             "INSERT INTO productos (nombre, stock) VALUES (?, ?)",
             (nombre, cantidad)
         )
 
-    print("Producto registrado correctamente.")
+        identificador = cursor.lastrowid
 
+        if cantidad > 0:
+            conexion.execute(
+                """
+                INSERT INTO movimientos
+                (producto_id, producto_nombre, tipo, cantidad)
+                VALUES (?, ?, ?, ?)
+                """,
+                (identificador, nombre, "entrada", cantidad)
+            )
+
+    print("Producto registrado correctamente.")
 
 def listar_productos():
     productos = conexion.execute(
@@ -73,13 +100,24 @@ def mover_stock(es_entrada):
 
     nuevo_stock = stock + cantidad if es_entrada else stock - cantidad
 
+    tipo = "entrada" if es_entrada else "salida"
+
     with conexion:
         conexion.execute(
             "UPDATE productos SET stock = ? WHERE id = ?",
             (nuevo_stock, identificador)
         )
 
-    print(f"{nombre}: ahora tiene {nuevo_stock} unidades.")
+        conexion.execute(
+            """
+            INSERT INTO movimientos
+            (producto_id, producto_nombre, tipo, cantidad)
+            VALUES (?, ?, ?, ?)
+            """,
+            (identificador, nombre, tipo, cantidad)
+        )
+
+        print(f"{nombre}: ahora tiene {nuevo_stock} unidades.")
 
 def editar_producto():
     identificador = int(input("ID del producto: "))
@@ -134,6 +172,22 @@ def eliminar_producto():
         )
 
     print("Producto eliminado correctamente.")
+def listar_movimientos():
+    movimientos = conexion.execute("""
+        SELECT id, producto_nombre, tipo, cantidad,
+               datetime(fecha, 'localtime')
+        FROM movimientos
+        ORDER BY id DESC
+    """).fetchall()
+
+    if not movimientos:
+        print("Todavía no hay movimientos registrados.")
+        return
+
+    print("\nID | PRODUCTO | TIPO | CANTIDAD | FECHA")
+
+    for identificador, nombre, tipo, cantidad, fecha in movimientos:
+        print(f"{identificador} | {nombre} | {tipo} | {cantidad} | {fecha}")
 
 def main():
     while True:
@@ -145,7 +199,8 @@ def main():
         4. Registrar salida
         5. Editar producto
         6. Eliminar producto
-        7. Salir
+        7. Ver historial de movimientos
+        8. Salir
         """)
 
         opcion = input("Elige una opción: ").strip()
@@ -164,9 +219,11 @@ def main():
             elif opcion == "6":
                 eliminar_producto()
             elif opcion == "7":
+                listar_movimientos()
+            elif opcion == "8":
                 break
             else:
-                print("Selecciona una opción del 1 al 7.")
+                print("Selecciona una opción del 1 al 8.")
         except ValueError:
             print("Debes ingresar números enteros en los campos numéricos.")
 
