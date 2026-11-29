@@ -81,17 +81,72 @@ def mover_stock(es_entrada):
 
     print(f"{nombre}: ahora tiene {nuevo_stock} unidades.")
 
+def editar_producto():
+    identificador = int(input("ID del producto: "))
+
+    producto = conexion.execute(
+        "SELECT nombre FROM productos WHERE id = ?",
+        (identificador,)
+    ).fetchone()
+
+    if producto is None:
+        print("No existe un producto con ese ID.")
+        return
+
+    print(f"Nombre actual: {producto[0]}")
+    nuevo_nombre = input("Nuevo nombre: ").strip()
+
+    if not nuevo_nombre:
+        print("El nombre no puede estar vacío.")
+        return
+
+    with conexion:
+        conexion.execute(
+            "UPDATE productos SET nombre = ? WHERE id = ?",
+            (nuevo_nombre, identificador)
+        )
+
+    print("Producto actualizado correctamente.")
+def eliminar_producto():
+    identificador = int(input("ID del producto: "))
+
+    producto = conexion.execute(
+        "SELECT nombre FROM productos WHERE id = ?",
+        (identificador,)
+    ).fetchone()
+
+    if producto is None:
+        print("No existe un producto con ese ID.")
+        return
+
+    confirmacion = input(
+        f"¿Deseas eliminar {producto[0]}? (s/n): "
+    ).strip().lower()
+
+    if confirmacion != "s":
+        print("Operación cancelada.")
+        return
+
+    with conexion:
+        conexion.execute(
+            "DELETE FROM productos WHERE id = ?",
+            (identificador,)
+        )
+
+    print("Producto eliminado correctamente.")
 
 def main():
     while True:
         print("""
---- INVENTARIO ---
-1. Registrar producto
-2. Ver productos
-3. Registrar entrada
-4. Registrar salida
-5. Salir
-""")
+        --- INVENTARIO ---
+        1. Registrar producto
+        2. Ver productos
+        3. Registrar entrada
+        4. Registrar salida
+        5. Editar producto
+        6. Eliminar producto
+        7. Salir
+        """)
 
         opcion = input("Elige una opción: ").strip()
 
@@ -105,9 +160,13 @@ def main():
             elif opcion == "4":
                 mover_stock(False)
             elif opcion == "5":
+                editar_producto()
+            elif opcion == "6":
+                eliminar_producto()
+            elif opcion == "7":
                 break
             else:
-                print("Selecciona una opción del 1 al 5.")
+                print("Selecciona una opción del 1 al 7.")
         except ValueError:
             print("Debes ingresar números enteros en los campos numéricos.")
 

@@ -9,12 +9,14 @@ entradas y salidas de existencias desde la terminal.
 ## Funcionalidades
 
 - Registro de productos.
-- Consulta de productos y existencias.
+- Consulta de productos y sus existencias.
 - Registro de entradas de inventario.
 - Registro de salidas de inventario.
 - Validación de datos ingresados.
 - Prevención de existencias negativas.
 - Almacenamiento persistente de datos.
+- Edición de productos existentes.
+- Eliminación de productos con confirmación.
 
 ## Tecnologías utilizadas
 
@@ -49,7 +51,6 @@ la aplicación.
 
 ## Próximas mejoras
 
-- Edición y eliminación de productos.
 - Historial de movimientos.
 - Interfaz web con Flask.
 - Pruebas automatizadas.
