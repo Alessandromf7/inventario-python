@@ -1,14 +1,16 @@
 import sqlite3
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, flash
+import os
 
 app = Flask(__name__)
-
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or os.urandom(32)
 
 def obtener_conexion():
     conexion = sqlite3.connect("inventario.db")
     conexion.row_factory = sqlite3.Row
     conexion.execute("PRAGMA foreign_keys = ON")
     return conexion
+
 
 
 @app.route("/")
@@ -31,13 +33,16 @@ def registrar_producto():
     try:
         cantidad = int(request.form.get("cantidad", ""))
     except ValueError:
-        return "La cantidad debe ser un número entero.", 400
+        flash("La cantidad debe ser un número entero.", "error")
+        return redirect(url_for("inicio"))
 
     if not nombre:
-        return "El nombre no puede estar vacío.", 400
+        flash("El nombre no puede estar vacío.", "error")
+        return redirect(url_for("inicio"))
 
     if cantidad < 0:
-        return "La cantidad no puede ser negativa.", 400
+        flash("La cantidad no puede ser negativa.", "error")
+        return redirect(url_for("inicio"))
 
     conexion = obtener_conexion()
 
@@ -62,12 +67,14 @@ def registrar_producto():
 
     except sqlite3.IntegrityError as error:
         if error.sqlite_errorcode == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
-            return "Ya existe un producto con ese nombre.", 409
+            flash("Ya existe un producto con ese nombre.", "error")
+            return redirect(url_for("inicio"))
         raise
 
     finally:
         conexion.close()
 
+    flash("Producto registrado correctamente.", "success")
     return redirect(url_for("inicio"))
 
 @app.route("/productos/<int:identificador>/editar", methods=["GET", "POST"])
@@ -81,13 +88,17 @@ def editar_producto(identificador):
         ).fetchone()
 
         if producto is None:
-            return "Producto no encontrado.", 404
+            flash("Producto no encontrado.", "error")
+            return redirect(url_for("inicio"))
 
         if request.method == "POST":
             nombre = request.form.get("nombre", "").strip()
 
             if not nombre:
-                return "El nombre no puede estar vacío.", 400
+                flash("El nombre no puede estar vacío.", "error")
+                return redirect(
+                    url_for("editar_producto", identificador=identificador)
+                )
 
             with conexion:
                 conexion.execute(
@@ -95,13 +106,17 @@ def editar_producto(identificador):
                     (nombre, identificador)
                 )
 
+            flash("Producto actualizado correctamente.", "success")
             return redirect(url_for("inicio"))
 
         return render_template("editar.html", producto=producto)
 
     except sqlite3.IntegrityError as error:
         if error.sqlite_errorcode == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
-            return "Ya existe un producto con ese nombre.", 409
+            flash("Ya existe un producto con ese nombre.", "error")
+            return redirect(
+                url_for("editar_producto", identificador=identificador)
+            )
         raise
 
     finally:
@@ -119,11 +134,13 @@ def eliminar_producto(identificador):
             )
 
             if cursor.rowcount == 0:
-                return "Producto no encontrado.", 404
+                flash("Producto no encontrado.", "error")
+                return redirect(url_for("inicio"))
 
     finally:
         conexion.close()
 
+    flash("Producto eliminado correctamente.", "success")
     return redirect(url_for("inicio"))
 
 @app.route("/productos/<int:identificador>/movimiento", methods=["POST"])
@@ -131,15 +148,18 @@ def mover_stock(identificador):
     tipo = request.form.get("tipo", "")
 
     if tipo not in ("entrada", "salida"):
-        return "Tipo de movimiento inválido.", 400
+        flash("Tipo de movimiento inválido.", "error")
+        return redirect(url_for("inicio"))
 
     try:
         cantidad = int(request.form.get("cantidad", ""))
     except ValueError:
-        return "La cantidad debe ser un número entero.", 400
+        flash("La cantidad debe ser un número entero.", "error")
+        return redirect(url_for("inicio"))
 
     if cantidad <= 0:
-        return "La cantidad debe ser mayor que cero.", 400
+        flash("La cantidad debe ser mayor que cero.", "error")
+        return redirect(url_for("inicio"))
 
     conexion = obtener_conexion()
 
@@ -153,13 +173,18 @@ def mover_stock(identificador):
             ).fetchone()
 
             if producto is None:
-                return "Producto no encontrado.", 404
+                flash("Producto no encontrado.", "error")
+                return redirect(url_for("inicio"))
 
             nombre = producto["nombre"]
             stock = producto["stock"]
 
             if tipo == "salida" and cantidad > stock:
-                return f"Stock insuficiente. Solo hay {stock} unidades.", 409
+                flash(
+                    f"Stock insuficiente. Solo hay {stock} unidades.",
+                    "error"
+                )
+                return redirect(url_for("inicio"))
 
             nuevo_stock = (
                 stock + cantidad if tipo == "entrada"
@@ -182,6 +207,11 @@ def mover_stock(identificador):
 
     finally:
         conexion.close()
+
+    flash(
+        f"{tipo.capitalize()} de {cantidad} unidades de {nombre} registrada correctamente.",
+        "success"
+    )
 
     return redirect(url_for("inicio"))
 
