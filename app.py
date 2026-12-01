@@ -25,6 +25,11 @@ conexion.execute("""
     )
 """)
 
+conexion.execute("""
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_productos_nombre
+    ON productos (nombre COLLATE NOCASE)
+""")
+
 conexion.commit()
 
 
@@ -41,23 +46,30 @@ def registrar_producto():
         print("La cantidad no puede ser negativa.")
         return
 
-    with conexion:
-        cursor = conexion.execute(
-            "INSERT INTO productos (nombre, stock) VALUES (?, ?)",
-            (nombre, cantidad)
-        )
-
-        identificador = cursor.lastrowid
-
-        if cantidad > 0:
-            conexion.execute(
-                """
-                INSERT INTO movimientos
-                (producto_id, producto_nombre, tipo, cantidad)
-                VALUES (?, ?, ?, ?)
-                """,
-                (identificador, nombre, "entrada", cantidad)
+    try:
+        with conexion:
+            cursor = conexion.execute(
+                "INSERT INTO productos (nombre, stock) VALUES (?, ?)",
+                (nombre, cantidad)
             )
+
+            identificador = cursor.lastrowid
+
+            if cantidad > 0:
+                conexion.execute(
+                    """
+                    INSERT INTO movimientos
+                    (producto_id, producto_nombre, tipo, cantidad)
+                    VALUES (?, ?, ?, ?)
+                    """,
+                    (identificador, nombre, "entrada", cantidad)
+                )
+
+    except sqlite3.IntegrityError as error:
+        if error.sqlite_errorcode == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
+            print("Ya existe un producto con ese nombre.")
+            return
+        raise
 
     print("Producto registrado correctamente.")
 
@@ -138,13 +150,21 @@ def editar_producto():
         print("El nombre no puede estar vacío.")
         return
 
-    with conexion:
-        conexion.execute(
-            "UPDATE productos SET nombre = ? WHERE id = ?",
-            (nuevo_nombre, identificador)
-        )
+    try:
+        with conexion:
+            conexion.execute(
+                "UPDATE productos SET nombre = ? WHERE id = ?",
+                (nuevo_nombre, identificador)
+            )
+
+    except sqlite3.IntegrityError as error:
+        if error.sqlite_errorcode == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
+            print("Ya existe un producto con ese nombre.")
+            return
+        raise
 
     print("Producto actualizado correctamente.")
+    
 def eliminar_producto():
     identificador = int(input("ID del producto: "))
 

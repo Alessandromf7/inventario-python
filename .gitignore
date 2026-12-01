@@ -1,6 +1,7 @@
 # Base de datos local
 inventario.db
 inventario.db-*
+inventario_respaldo.db
 
 # Archivos generados por Python
 __pycache__/
