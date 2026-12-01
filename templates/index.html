@@ -34,6 +34,7 @@
                 <th>ID</th>
                 <th>Producto</th>
                 <th>Stock</th>
+                <th>Movimientos</th>
                 <th>Acciones</th>
             </tr>
         </thead>
@@ -45,30 +46,60 @@
                 <td>{{ producto.nombre }}</td>
                 <td>{{ producto.stock }}</td>
                 <td>
+                    <form action="{{ url_for('mover_stock', identificador=producto.id) }}"
+                        method="POST">
 
-    <a href="{{ url_for('editar_producto', identificador=producto.id) }}">
-        Editar
-    </a>
+                        <input type="number"
+                            name="cantidad"
+                            min="1"
+                            placeholder="Cantidad"
+                            style="width: 80px;"
+                            required>
 
-    <form action="{{ url_for('eliminar_producto', identificador=producto.id) }}"
-          method="POST"
-          style="display: inline;"
-          onsubmit="return confirm('¿Deseas eliminar este producto?');">
+                        <button type="submit" name="tipo" value="entrada">
+                            Entrada
+                        </button>
 
-        <button type="submit">Eliminar</button>
+                        <button type="submit" name="tipo" value="salida">
+                            Salida
+                        </button>
 
-    </form>
+                    </form>
+                </td>
 
-</td>
+                <td>
+
+                    <a href="{{ url_for('editar_producto', identificador=producto.id) }}">
+                        Editar
+                    </a>
+
+                    <form action="{{ url_for('eliminar_producto', identificador=producto.id) }}"
+                        method="POST"
+                        style="display: inline;"
+                        onsubmit="return confirm('¿Deseas eliminar este producto?');">
+
+                        <button type="submit">Eliminar</button>
+
+                    </form>
+
+                </td>
 
             </tr>
             {% else %}
             <tr>
-                <td colspan="4">No hay productos registrados.</td>
+                <td colspan="5">No hay productos registrados.</td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
+<hr>
+   
+<h2>Historial de movimientos</h2>
+    
+    <a href="{{ url_for('listar_movimientos') }}">
+    Ver historial de movimientos
+    </a>
 
+<hr>
 </body>
 </html>

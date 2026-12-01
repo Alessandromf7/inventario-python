@@ -126,5 +126,84 @@ def eliminar_producto(identificador):
 
     return redirect(url_for("inicio"))
 
+@app.route("/productos/<int:identificador>/movimiento", methods=["POST"])
+def mover_stock(identificador):
+    tipo = request.form.get("tipo", "")
+
+    if tipo not in ("entrada", "salida"):
+        return "Tipo de movimiento inválido.", 400
+
+    try:
+        cantidad = int(request.form.get("cantidad", ""))
+    except ValueError:
+        return "La cantidad debe ser un número entero.", 400
+
+    if cantidad <= 0:
+        return "La cantidad debe ser mayor que cero.", 400
+
+    conexion = obtener_conexion()
+
+    try:
+        with conexion:
+            conexion.execute("BEGIN IMMEDIATE")
+
+            producto = conexion.execute(
+                "SELECT nombre, stock FROM productos WHERE id = ?",
+                (identificador,)
+            ).fetchone()
+
+            if producto is None:
+                return "Producto no encontrado.", 404
+
+            nombre = producto["nombre"]
+            stock = producto["stock"]
+
+            if tipo == "salida" and cantidad > stock:
+                return f"Stock insuficiente. Solo hay {stock} unidades.", 409
+
+            nuevo_stock = (
+                stock + cantidad if tipo == "entrada"
+                else stock - cantidad
+            )
+
+            conexion.execute(
+                "UPDATE productos SET stock = ? WHERE id = ?",
+                (nuevo_stock, identificador)
+            )
+
+            conexion.execute(
+                """
+                INSERT INTO movimientos
+                (producto_id, producto_nombre, tipo, cantidad)
+                VALUES (?, ?, ?, ?)
+                """,
+                (identificador, nombre, tipo, cantidad)
+            )
+
+    finally:
+        conexion.close()
+
+    return redirect(url_for("inicio"))
+
+@app.route("/movimientos")
+def listar_movimientos():
+    conexion = obtener_conexion()
+
+    try:
+        movimientos = conexion.execute("""
+            SELECT id, producto_nombre, tipo, cantidad,
+                   datetime(fecha, 'localtime') AS fecha
+            FROM movimientos
+            ORDER BY id DESC
+        """).fetchall()
+
+    finally:
+        conexion.close()
+
+    return render_template(
+        "movimientos.html",
+        movimientos=movimientos
+    )
+
 if __name__ == "__main__":
     app.run(debug=True, port=8000)
