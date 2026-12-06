@@ -1,41 +1,10 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar producto</title>
+{% extends "base.html" %}
 
-    <style>
-        .mensaje {
-            padding: 12px;
-            border-radius: 5px;
-            margin: 15px 0;
-        }
+{% block titulo %}Editar producto{% endblock %}
 
-        .success {
-            background-color: #dcfce7;
-            color: #166534;
-        }
-
-        .error {
-            background-color: #fee2e2;
-            color: #991b1b;
-        }
-    </style>
-</head>
-<body>
+{% block contenido %}
 
     <h1>Editar producto</h1>
-
-    {% with mensajes = get_flashed_messages(with_categories=true) %}
-        {% if mensajes %}
-            {% for categoria, mensaje in mensajes %}
-                <p class="mensaje {{ categoria }}">
-                    {{ mensaje }}
-                </p>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
 
     <form method="POST">
 
@@ -55,5 +24,4 @@
 
     <a href="{{ url_for('inicio') }}">Cancelar y regresar</a>
 
-</body>
-</html>
+{% endblock %}

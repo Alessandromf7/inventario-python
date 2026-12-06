@@ -1,36 +1,9 @@
 import sqlite3
+from database import obtener_conexion, inicializar_db
 
-conexion = sqlite3.connect("inventario.db")
+inicializar_db()
 
-conexion.execute("PRAGMA foreign_keys = ON")
-
-conexion.execute("""
-    CREATE TABLE IF NOT EXISTS productos (
-        id INTEGER PRIMARY KEY,
-        nombre TEXT NOT NULL,
-        stock INTEGER NOT NULL CHECK(stock >= 0)
-    )
-""")
-
-conexion.execute("""
-    CREATE TABLE IF NOT EXISTS movimientos (
-        id INTEGER PRIMARY KEY,
-        producto_id INTEGER,
-        producto_nombre TEXT NOT NULL,
-        tipo TEXT NOT NULL CHECK(tipo IN ('entrada', 'salida')),
-        cantidad INTEGER NOT NULL CHECK(cantidad > 0),
-        fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (producto_id) REFERENCES productos(id)
-            ON DELETE SET NULL
-    )
-""")
-
-conexion.execute("""
-    CREATE UNIQUE INDEX IF NOT EXISTS idx_productos_nombre
-    ON productos (nombre COLLATE NOCASE)
-""")
-
-conexion.commit()
+conexion = obtener_conexion()
 
 
 def registrar_producto():
@@ -164,7 +137,7 @@ def editar_producto():
         raise
 
     print("Producto actualizado correctamente.")
-    
+
 def eliminar_producto():
     identificador = int(input("ID del producto: "))
 

@@ -1,16 +1,12 @@
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, flash
 import os
+from database import obtener_conexion, inicializar_db
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or os.urandom(32)
 
-def obtener_conexion():
-    conexion = sqlite3.connect("inventario.db")
-    conexion.row_factory = sqlite3.Row
-    conexion.execute("PRAGMA foreign_keys = ON")
-    return conexion
-
+inicializar_db()
 
 
 @app.route("/")

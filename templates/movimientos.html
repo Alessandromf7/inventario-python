@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block titulo %}Historial de movimientos{% endblock %}
+
+{% block contenido %}
+
+    <h1>Historial de movimientos</h1>
+
+    <a href="{{ url_for('inicio') }}">
+        Regresar al inventario
+    </a>
+
+    <hr>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Producto</th>
+                <th>Tipo</th>
+                <th>Cantidad</th>
+                <th>Fecha y hora</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for movimiento in movimientos %}
+            <tr>
+                <td>{{ movimiento.id }}</td>
+                <td>{{ movimiento.producto_nombre }}</td>
+                <td>{{ movimiento.tipo }}</td>
+                <td>{{ movimiento.cantidad }}</td>
+                <td>{{ movimiento.fecha }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">
+                    No hay movimientos registrados.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
+{% endblock %}
