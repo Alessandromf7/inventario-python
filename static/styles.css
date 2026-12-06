@@ -38,36 +38,32 @@ body {
 
 .logo {
     font-size: 25px;
-    font-weight: bold;
+    font-weight: 700;
+    color: #f8fafc;
     padding: 10px;
     margin-bottom: 30px;
+    letter-spacing: 0.3px;
 }
 
 .menu-titulo {
-    color: #94a3b8;
+    color: #cbd5e1;
     font-size: 11px;
     letter-spacing: 1px;
     padding: 0 12px;
 }
 
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
 .sidebar nav a {
-    color: #cbd5e1;
+    color: #e2e8f0;
     text-decoration: none;
     padding: 14px 12px;
-    border-radius: 7px;
-    transition: background-color 0.2s;
+    border-radius: 10px;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .sidebar nav a:hover,
 .sidebar nav a.activo {
-    background-color: #304663;
-    color: var(--blanco);
+    background-color: #3b4f6b;
+    color: #ffffff;
 }
 
 .sidebar-footer {
@@ -215,11 +211,11 @@ button:hover,
 
 .btn-salida {
     background-color: #ffedd5;
-    color: #9a3412;
+    color: #92400e;
 }
 
 .btn-salida:hover {
-    background-color: #fed7aa;
+    background-color: #fde68a;
 }
 
 .btn-eliminar {
@@ -639,4 +635,349 @@ select:focus {
 .cantidad-salida {
     color: #b45309;
     font-weight: 600;
+}
+/* Menú lateral desplegable */
+
+.sidebar {
+    transition: width 0.25s ease, transform 0.25s ease;
+    overflow-x: hidden;
+    z-index: 1000;
+}
+
+.contenido-principal {
+    transition: margin-left 0.25s ease;
+}
+
+.sidebar-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 30px;
+}
+
+.sidebar-cabecera .logo {
+    margin: 0;
+    white-space: nowrap;
+    padding: 6px;
+}
+
+.boton-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: white;
+    font-size: 21px;
+    padding: 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.boton-menu:hover {
+    background-color: #304663;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.menu-icono {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.barra-superior,
+.fondo-menu {
+    display: none;
+}
+
+/* Menú contraído en computadora */
+
+body.menu-contraido .sidebar {
+    width: 72px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+body.menu-contraido .contenido-principal {
+    margin-left: 72px;
+}
+
+body.menu-contraido .logo,
+body.menu-contraido .menu-titulo,
+body.menu-contraido .menu-texto,
+body.menu-contraido .sidebar-footer {
+    display: none;
+}
+
+body.menu-contraido .sidebar-cabecera {
+    justify-content: center;
+}
+
+body.menu-contraido .sidebar nav a {
+    justify-content: center;
+    padding: 14px 8px;
+}
+
+/* Menú en dispositivos móviles */
+
+@media (max-width: 768px) {
+
+    .barra-superior {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background-color: var(--sidebar);
+        color: white;
+        padding: 8px 16px;
+        height: 54px;
+        position: sticky;
+        top: 0;
+        z-index: 900;
+        font-weight: 600;
+    }
+
+    .sidebar,
+    body.menu-contraido .sidebar {
+        position: fixed;
+        width: min(260px, 85vw);
+        height: 100vh;
+        height: 100dvh;
+        padding: 24px 16px;
+        transform: translateX(-100%);
+        visibility: hidden;
+    }
+
+    body.menu-abierto .sidebar {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .contenido-principal,
+    body.menu-contraido .contenido-principal {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .sidebar nav {
+        flex-direction: column;
+    }
+
+    body.menu-contraido .logo,
+    body.menu-contraido .menu-titulo,
+    body.menu-contraido .menu-texto,
+    body.menu-contraido .sidebar-footer {
+        display: block;
+    }
+
+    body.menu-contraido .sidebar-cabecera {
+        justify-content: space-between;
+    }
+
+    body.menu-contraido .sidebar nav a {
+        justify-content: flex-start;
+        padding: 14px 12px;
+    }
+
+    .fondo-menu {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.45);
+        z-index: 950;
+    }
+
+    body.menu-abierto .fondo-menu {
+        display: block;
+    }
+
+    body.menu-abierto {
+        overflow: hidden;
+    }
+}
+
+/* Accesibilidad: reducir animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .contenido-principal {
+        transition: none;
+    }
+}/* Selector de apariencia */
+
+.selector-tema {
+    margin-top: auto;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.selector-tema label {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.selector-tema select {
+    width: 100%;
+    background-color: var(--sidebar);
+    color: #f1f5f9;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23e2e8f0' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+}
+
+.sidebar-footer {
+    margin-top: 0;
+}
+
+body.menu-contraido .selector-tema {
+    display: none;
+}
+
+/* Paleta del modo oscuro */
+
+html[data-tema="oscuro"] {
+    color-scheme: dark;
+
+    --fondo: #0f172a;
+    --sidebar: #111827;
+    --primario: #60a5fa;
+    --texto: #f1f5f9;
+    --texto-secundario: #94a3b8;
+    --blanco: #1e293b;
+    --borde: #334155;
+}
+
+/* Formularios en modo oscuro */
+
+html[data-tema="oscuro"] input,
+html[data-tema="oscuro"] select {
+    border-color: #475569;
+}
+
+html[data-tema="oscuro"] input::placeholder {
+    color: #94a3b8;
+}
+
+html[data-tema="oscuro"] thead,
+html[data-tema="oscuro"] tbody tr:hover {
+    background-color: #172033;
+}
+
+/* Botones principales */
+
+html[data-tema="oscuro"] button,
+html[data-tema="oscuro"] .btn {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+html[data-tema="oscuro"] button:hover,
+html[data-tema="oscuro"] .btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Elementos verdes */
+
+html[data-tema="oscuro"] .stock-disponible,
+html[data-tema="oscuro"] .tipo-entrada,
+html[data-tema="oscuro"] .btn-entrada,
+html[data-tema="oscuro"] .success {
+    background-color: #14532d;
+    color: #bbf7d0;
+}
+
+/* Elementos naranjas */
+
+html[data-tema="oscuro"] .tipo-salida,
+html[data-tema="oscuro"] .btn-salida {
+    background-color: #78350f;
+    color: #fde68a;
+}
+
+/* Elementos amarillos */
+
+html[data-tema="oscuro"] .btn-salida:hover {
+    background-color: #92400e;
+}
+
+/* Elementos rojos */
+
+html[data-tema="oscuro"] .stock-agotado,
+html[data-tema="oscuro"] .btn-eliminar,
+html[data-tema="oscuro"] .error {
+    background-color: #450a0a;
+    color: #fca5a5;
+}
+
+/* Botones secundarios */
+
+html[data-tema="oscuro"] .btn-secundario {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .btn-secundario:hover {
+    background-color: #475569;
+}
+
+html[data-tema="oscuro"] .btn-entrada:hover {
+    background-color: #166534;
+}
+
+html[data-tema="oscuro"] .btn-salida:hover {
+    background-color: #7c2d12;
+}
+
+html[data-tema="oscuro"] .btn-eliminar:hover {
+    background-color: #7f1d1d;
+}
+
+/* Colores de estadísticas */
+
+html[data-tema="oscuro"] .numero-verde,
+html[data-tema="oscuro"] .cantidad-entrada {
+    color: #86efac;
+}
+
+html[data-tema="oscuro"] .numero-amarillo {
+    color: #fcd34d;
+}
+
+html[data-tema="oscuro"] .numero-rojo {
+    color: #fca5a5;
+}
+
+html[data-tema="oscuro"] .cantidad-salida {
+    color: #fdba74;
+}
+
+/* Botones del menú */
+
+html[data-tema="oscuro"] .boton-menu {
+    background-color: transparent;
+    color: #ffffff;
+}
+
+html[data-tema="oscuro"] .boton-menu:hover {
+    background-color: #304663;
+}
+
+/* Selector en dispositivos móviles */
+
+@media (max-width: 768px) {
+    body.menu-contraido .selector-tema {
+        display: flex;
+    }
 }

@@ -6,34 +6,123 @@
 
     <title>{% block titulo %}Sistema de Inventario{% endblock %}</title>
 
+        <script>
+            (function () {
+
+                let tema = localStorage.getItem("tema");
+
+                if (!["claro", "oscuro", "automatico"].includes(tema)) {
+                    tema = "automatico";
+                }
+
+                if (tema === "automatico") {
+                    tema = window.matchMedia(
+                        "(prefers-color-scheme: dark)"
+                    ).matches ? "oscuro" : "claro";
+                }
+
+                document.documentElement.setAttribute(
+                    "data-tema",
+                    tema
+                );
+
+            })();
+        </script>
+
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
 
-    <aside class="sidebar">
+    <header class="barra-superior">
 
-        <div class="logo">
-            Inventario
+        <button type="button"
+                id="abrir-menu"
+                class="boton-menu"
+                aria-label="Abrir menú"
+                aria-controls="sidebar"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <span>Inventario</span>
+
+    </header>
+
+    <div id="fondo-menu" class="fondo-menu"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-cabecera">
+
+            <div class="logo">Inventario</div>
+
+            <button type="button"
+                    id="alternar-menu"
+                    class="boton-menu"
+                    aria-label="Contraer menú"
+                    aria-controls="sidebar"
+                    aria-expanded="true">
+                ☰
+            </button>
+
         </div>
 
         <p class="menu-titulo">ADMINISTRACIÓN</p>
 
         <nav>
+
             <a href="{{ url_for('inicio') }}"
+               title="Productos"
+               aria-label="Productos"
                class="{% if request.endpoint in ('inicio', 'editar_producto') %}activo{% endif %}">
-                Productos
+
+                <svg class="menu-icono" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.7" aria-hidden="true">
+                    <path d="M12 3 3 8v9l9 5 9-5V8L12 3Z"/>
+                    <path d="m3 8 9 5 9-5M12 13v9"/>
+                </svg>
+
+                <span class="menu-texto">Productos</span>
+
             </a>
 
             <a href="{{ url_for('listar_movimientos') }}"
+               title="Historial"
+               aria-label="Historial"
                class="{% if request.endpoint == 'listar_movimientos' %}activo{% endif %}">
-                Historial
+
+                <svg class="menu-icono" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.7" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+
+                <span class="menu-texto">Historial</span>
+
             </a>
+
         </nav>
+
+        <div class="selector-tema">
+
+            <label for="tema">Apariencia</label>
+
+            <select id="tema" aria-label="Tema de apariencia">
+                <option value="claro">Claro</option>
+                <option value="oscuro">Oscuro</option>
+                <option value="automatico">Automático</option>
+            </select>
+
+        </div>
 
         <div class="sidebar-footer">
             Sistema de Inventario
         </div>
+
 
     </aside>
 
@@ -53,6 +142,8 @@
         {% endblock %}
 
     </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
 
 </body>
 </html>
