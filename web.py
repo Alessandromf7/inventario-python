@@ -309,6 +309,8 @@ def listar_movimientos():
         busqueda=busqueda,
         tipo=tipo
     )
-
+@app.route("/ajustes")
+def ajustes():
+    return render_template("ajustes.html")
 if __name__ == "__main__":
     app.run(debug=True, port=8000)

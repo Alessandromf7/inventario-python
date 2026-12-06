@@ -104,6 +104,33 @@
                 <span class="menu-texto">Historial</span>
 
             </a>
+            <a href="{{ url_for('ajustes') }}"
+                title="Ajustes"
+                aria-label="Ajustes"
+                class="{% if request.endpoint == 'ajustes' %}activo{% endif %}">
+
+                    <svg class="menu-icono"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+
+                        <path d="m10 2-.5 3-2 .9-2.5-1.5-2.5 4.3
+                                2.7 1.5v3.6l-2.7 1.5 2.5 4.3
+                                2.5-1.5 2 .9.5 3h4l.5-3
+                                2-.9 2.5 1.5 2.5-4.3-2.7-1.5
+                                v-3.6l2.7-1.5-2.5-4.3-2.5 1.5
+                                -2-.9-.5-3Z"/>
+                    </svg>
+
+                    <span class="menu-texto">Ajustes</span>
+
+                </a>
 
         </nav>
 

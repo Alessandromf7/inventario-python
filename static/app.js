@@ -167,3 +167,164 @@ preferenciaSistema.addEventListener("change", function () {
     }
 
 });
+// Página de ajustes
+
+const opcionesTema = document.querySelectorAll(
+    'input[name="tema-ajustes"]'
+);
+
+const opcionesMenu = document.querySelectorAll(
+    'input[name="menu-ajustes"]'
+);
+
+const botonRestablecer = document.getElementById(
+    "restablecer-ajustes"
+);
+
+const estadoAjustes = document.getElementById(
+    "estado-ajustes"
+);
+
+
+// Sincronizar los controles de ajustes
+
+function sincronizarAjustes() {
+
+    opcionesTema.forEach(function (opcion) {
+
+        opcion.checked = opcion.value === selectorTema.value;
+
+    });
+
+    const contraido = document.body.classList.contains(
+        "menu-contraido"
+    );
+
+    opcionesMenu.forEach(function (opcion) {
+
+        opcion.checked = opcion.value === (
+            contraido ? "contraido" : "expandido"
+        );
+
+    });
+
+}
+
+
+// Mostrar mensaje de confirmación
+
+function confirmarPreferencias() {
+
+    if (estadoAjustes) {
+
+        estadoAjustes.textContent =
+            "Preferencias guardadas correctamente.";
+
+    }
+
+}
+
+
+// Cambiar apariencia desde ajustes
+
+opcionesTema.forEach(function (opcion) {
+
+    opcion.addEventListener("change", function () {
+
+        selectorTema.value = opcion.value;
+
+        selectorTema.dispatchEvent(
+            new Event("change")
+        );
+
+    });
+
+});
+
+
+// Sincronizar cambios desde el menú lateral
+
+selectorTema.addEventListener("change", function () {
+
+    sincronizarAjustes();
+
+    confirmarPreferencias();
+
+});
+
+
+// Cambiar la preferencia de navegación
+
+opcionesMenu.forEach(function (opcion) {
+
+    opcion.addEventListener("change", function () {
+
+        const contraido = opcion.value === "contraido";
+
+        document.body.classList.toggle(
+            "menu-contraido",
+            contraido
+        );
+
+        localStorage.setItem(
+            "menuContraido",
+            String(contraido)
+        );
+
+        actualizarBotones();
+
+        sincronizarAjustes();
+
+        confirmarPreferencias();
+
+    });
+
+});
+
+
+// Sincronizar al utilizar el botón del menú
+
+botonAlternar.addEventListener(
+    "click",
+    sincronizarAjustes
+);
+
+
+// Restablecer preferencias
+
+if (botonRestablecer) {
+
+    botonRestablecer.addEventListener("click", function () {
+
+        const confirmar = window.confirm(
+            "¿Deseas restablecer las preferencias?"
+        );
+
+        if (!confirmar) {
+            return;
+        }
+
+        localStorage.removeItem("tema");
+
+        localStorage.removeItem("menuContraido");
+
+        selectorTema.value = "automatico";
+
+        aplicarTema("automatico");
+
+        document.body.classList.remove("menu-contraido");
+
+        actualizarBotones();
+
+        sincronizarAjustes();
+
+        confirmarPreferencias();
+
+    });
+
+}
+
+
+// Sincronización inicial
+
+sincronizarAjustes();

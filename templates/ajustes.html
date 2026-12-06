@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block titulo %}Ajustes{% endblock %}
+
+{% block contenido %}
+
+    <h1>Ajustes</h1>
+
+    <p class="descripcion">
+        Personaliza las preferencias de tu aplicación.
+    </p>
+
+    <section class="tarjeta tarjeta-ajustes">
+
+        <h2>Apariencia</h2>
+
+        <p class="descripcion">
+            Selecciona el tema visual de la aplicación.
+        </p>
+
+        <div class="opciones-tema">
+
+            <label class="opcion-tema">
+
+                <input type="radio"
+                       name="tema-ajustes"
+                       value="claro">
+
+                <div class="vista-tema vista-clara">
+                    <div class="vista-sidebar"></div>
+                    <div class="vista-contenido">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+
+                <strong>Claro</strong>
+
+                <small>Colores claros y luminosos.</small>
+
+            </label>
+
+            <label class="opcion-tema">
+
+                <input type="radio"
+                       name="tema-ajustes"
+                       value="oscuro">
+
+                <div class="vista-tema vista-oscura">
+                    <div class="vista-sidebar"></div>
+                    <div class="vista-contenido">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+
+                <strong>Oscuro</strong>
+
+                <small>Colores oscuros y suaves.</small>
+
+            </label>
+
+            <label class="opcion-tema">
+
+                <input type="radio"
+                       name="tema-ajustes"
+                       value="automatico">
+
+                <div class="vista-tema vista-automatica">
+                    <div class="vista-sidebar"></div>
+                    <div class="vista-contenido">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+
+                <strong>Automático</strong>
+
+                <small>Utiliza el tema del sistema.</small>
+
+            </label>
+
+        </div>
+
+    </section>
+
+    <section class="tarjeta tarjeta-ajustes">
+
+        <h2>Navegación</h2>
+
+        <p class="descripcion">
+            Configura el comportamiento del menú lateral
+            en pantallas grandes.
+        </p>
+
+        <div class="opciones-navegacion">
+
+            <label class="opcion-navegacion">
+
+                <input type="radio"
+                       name="menu-ajustes"
+                       value="expandido">
+
+                <span>Menú expandido</span>
+
+            </label>
+
+            <label class="opcion-navegacion">
+
+                <input type="radio"
+                       name="menu-ajustes"
+                       value="contraido">
+
+                <span>Menú contraído</span>
+
+            </label>
+
+        </div>
+
+    </section>
+
+    <section class="tarjeta tarjeta-ajustes">
+
+        <h2>Información del sistema</h2>
+
+        <dl class="informacion-sistema">
+
+            <dt>Aplicación</dt>
+            <dd>Sistema de Gestión de Inventario</dd>
+
+            <dt>Versión</dt>
+            <dd>0.1.0 — En desarrollo</dd>
+
+            <dt>Backend</dt>
+            <dd>Python y Flask</dd>
+
+            <dt>Base de datos</dt>
+            <dd>SQLite</dd>
+
+        </dl>
+
+    </section>
+
+    <section class="tarjeta tarjeta-ajustes">
+
+        <h2>Restablecer preferencias</h2>
+
+        <p class="descripcion">
+            Recupera la configuración original de apariencia
+            y navegación. Esta acción no elimina productos
+            ni movimientos del inventario.
+        </p>
+
+        <button type="button"
+                class="btn-secundario"
+                id="restablecer-ajustes">
+
+            Restablecer preferencias
+
+        </button>
+
+    </section>
+
+    <p class="ajustes-guardados"
+       id="estado-ajustes"
+       role="status"
+       aria-live="polite">
+
+        Las preferencias se guardan automáticamente
+        en este navegador.
+
+    </p>
+
+{% endblock %}
