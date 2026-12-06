@@ -79,6 +79,53 @@
         <h2>Productos registrados</h2>
 
         <div class="tabla-contenedor">
+            <form class="filtros"
+                action="{{ url_for('inicio') }}"
+                method="GET">
+
+                <input type="search"
+                    name="busqueda"
+                    placeholder="Buscar producto..."
+                    value="{{ busqueda }}"
+                    aria-label="Buscar producto">
+
+                <select name="filtro" aria-label="Filtrar por disponibilidad">
+
+                    <option value="todos"
+                        {% if filtro == 'todos' %}selected{% endif %}>
+                        Todos los productos
+                    </option>
+
+                    <option value="disponible"
+                        {% if filtro == 'disponible' %}selected{% endif %}>
+                        Disponible
+                    </option>
+
+                    <option value="bajo"
+                        {% if filtro == 'bajo' %}selected{% endif %}>
+                        Stock bajo
+                    </option>
+
+                    <option value="agotado"
+                        {% if filtro == 'agotado' %}selected{% endif %}>
+                        Agotado
+                    </option>
+
+                </select>
+
+                <button type="submit">Buscar</button>
+
+                <a href="{{ url_for('inicio') }}"
+                class="btn btn-secundario">
+                    Limpiar filtros
+                </a>
+
+            </form>
+
+            <p class="resultados">
+                Mostrando {{ productos | length }}
+                de {{ estadisticas.total_productos }} productos.
+            </p>
 
             <table>
                 <thead>
@@ -168,9 +215,17 @@
                     {% else %}
 
                     <tr>
-                        <td colspan="5">
-                            No hay productos registrados.
+                        <td colspan="5" class="tabla-vacia">
+
+                            {% if busqueda or filtro != 'todos' %}
+                                No se encontraron productos que coincidan
+                                con los filtros seleccionados.
+                            {% else %}
+                                No hay productos registrados.
+                            {% endif %}
+
                         </td>
+
                     </tr>
 
                     {% endfor %}

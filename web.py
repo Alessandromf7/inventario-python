@@ -11,27 +11,54 @@ inicializar_db()
 
 @app.route("/")
 def inicio():
+    busqueda = request.args.get("busqueda", "").strip()
+    filtro = request.args.get("filtro", "todos")
+
+    filtros_validos = ("todos", "disponible", "bajo", "agotado")
+
+    if filtro not in filtros_validos:
+        filtro = "todos"
+
+    consulta = """
+        SELECT id, nombre, stock
+        FROM productos
+        WHERE 1 = 1
+    """
+
+    parametros = []
+
+    if busqueda:
+        consulta += " AND instr(LOWER(nombre), LOWER(?)) > 0"
+        parametros.append(busqueda)
+
+    if filtro == "disponible":
+        consulta += " AND stock > 10"
+
+    elif filtro == "bajo":
+        consulta += " AND stock BETWEEN 1 AND 10"
+
+    elif filtro == "agotado":
+        consulta += " AND stock = 0"
+
+    consulta += " ORDER BY id"
+
     conexion = obtener_conexion()
 
     try:
         productos = conexion.execute(
-            "SELECT id, nombre, stock FROM productos ORDER BY id"
+            consulta, parametros
         ).fetchall()
 
         estadisticas = conexion.execute("""
             SELECT
                 COUNT(*) AS total_productos,
-
                 COALESCE(SUM(stock), 0) AS total_unidades,
-
                 COUNT(CASE
                     WHEN stock BETWEEN 1 AND 10 THEN 1
                 END) AS stock_bajo,
-
                 COUNT(CASE
                     WHEN stock = 0 THEN 1
                 END) AS agotados
-
             FROM productos
         """).fetchone()
 
@@ -41,7 +68,9 @@ def inicio():
     return render_template(
         "index.html",
         productos=productos,
-        estadisticas=estadisticas
+        estadisticas=estadisticas,
+        busqueda=busqueda,
+        filtro=filtro
     )
 
 @app.route("/productos/registrar", methods=["POST"])
@@ -235,22 +264,50 @@ def mover_stock(identificador):
 
 @app.route("/movimientos")
 def listar_movimientos():
+    busqueda = request.args.get("busqueda", "").strip()
+    tipo = request.args.get("tipo", "todos")
+
+    if tipo not in ("todos", "entrada", "salida"):
+        tipo = "todos"
+
+    consulta = """
+        SELECT id, producto_nombre, tipo, cantidad,
+               datetime(fecha, 'localtime') AS fecha
+        FROM movimientos
+        WHERE 1 = 1
+    """
+
+    parametros = []
+
+    if busqueda:
+        consulta += """
+            AND instr(
+                LOWER(producto_nombre), LOWER(?)
+            ) > 0
+        """
+        parametros.append(busqueda)
+
+    if tipo != "todos":
+        consulta += " AND tipo = ?"
+        parametros.append(tipo)
+
+    consulta += " ORDER BY id DESC"
+
     conexion = obtener_conexion()
 
     try:
-        movimientos = conexion.execute("""
-            SELECT id, producto_nombre, tipo, cantidad,
-                   datetime(fecha, 'localtime') AS fecha
-            FROM movimientos
-            ORDER BY id DESC
-        """).fetchall()
+        movimientos = conexion.execute(
+            consulta, parametros
+        ).fetchall()
 
     finally:
         conexion.close()
 
     return render_template(
         "movimientos.html",
-        movimientos=movimientos
+        movimientos=movimientos,
+        busqueda=busqueda,
+        tipo=tipo
     )
 
 if __name__ == "__main__":

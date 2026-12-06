@@ -4,44 +4,138 @@
 
 {% block contenido %}
 
+    <p class="ruta-navegacion">
+        <a href="{{ url_for('inicio') }}">Productos</a>
+        / Historial
+    </p>
+
     <h1>Historial de movimientos</h1>
 
-    <a href="{{ url_for('inicio') }}">
-        Regresar al inventario
+    <p class="descripcion">
+        Consulta y supervisa las entradas y salidas
+        de existencias del inventario.
+    </p>
+
+    <section class="tarjeta">
+
+        <h2>Movimientos registrados</h2>
+
+        <form class="filtros"
+              action="{{ url_for('listar_movimientos') }}"
+              method="GET">
+
+            <input type="search"
+                   name="busqueda"
+                   placeholder="Buscar producto..."
+                   value="{{ busqueda }}"
+                   aria-label="Buscar producto">
+
+            <select name="tipo" aria-label="Tipo de movimiento">
+
+                <option value="todos"
+                    {% if tipo == 'todos' %}selected{% endif %}>
+                    Todos los movimientos
+                </option>
+
+                <option value="entrada"
+                    {% if tipo == 'entrada' %}selected{% endif %}>
+                    Entradas
+                </option>
+
+                <option value="salida"
+                    {% if tipo == 'salida' %}selected{% endif %}>
+                    Salidas
+                </option>
+
+            </select>
+
+            <button type="submit">Buscar</button>
+
+            <a href="{{ url_for('listar_movimientos') }}"
+               class="btn btn-secundario">
+                Limpiar filtros
+            </a>
+
+        </form>
+
+        <p class="resultados">
+            {{ movimientos | length }} movimientos encontrados.
+        </p>
+
+        <div class="tabla-contenedor">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Producto</th>
+                        <th>Movimiento</th>
+                        <th>Cantidad</th>
+                        <th>Fecha y hora</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for movimiento in movimientos %}
+
+                    <tr>
+                        <td>{{ movimiento.id }}</td>
+
+                        <td>{{ movimiento.producto_nombre }}</td>
+
+                        <td>
+                            <span class="tipo-movimiento
+                                {% if movimiento.tipo == 'entrada' %}
+                                    tipo-entrada
+                                {% else %}
+                                    tipo-salida
+                                {% endif %}">
+
+                                {{ movimiento.tipo | capitalize }}
+
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if movimiento.tipo == 'entrada' %}
+
+                                <span class="cantidad-entrada">
+                                    +{{ movimiento.cantidad }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="cantidad-salida">
+                                    -{{ movimiento.cantidad }}
+                                </span>
+
+                            {% endif %}
+                        </td>
+
+                        <td>{{ movimiento.fecha }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" class="tabla-vacia">
+                            No se encontraron movimientos.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <a href="{{ url_for('inicio') }}"
+       class="btn btn-secundario">
+        ← Regresar al inventario
     </a>
 
-    <hr>
-
-    <table border="1">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Producto</th>
-                <th>Tipo</th>
-                <th>Cantidad</th>
-                <th>Fecha y hora</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            {% for movimiento in movimientos %}
-            <tr>
-                <td>{{ movimiento.id }}</td>
-                <td>{{ movimiento.producto_nombre }}</td>
-                <td>{{ movimiento.tipo }}</td>
-                <td>{{ movimiento.cantidad }}</td>
-                <td>{{ movimiento.fecha }}</td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="5">
-                    No hay movimientos registrados.
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-</body>
-</html>
 {% endblock %}

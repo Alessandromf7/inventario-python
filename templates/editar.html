@@ -4,24 +4,62 @@
 
 {% block contenido %}
 
+    <p class="ruta-navegacion">
+        <a href="{{ url_for('inicio') }}">Productos</a>
+        / Editar producto
+    </p>
+
     <h1>Editar producto</h1>
 
-    <form method="POST">
+    <section class="tarjeta tarjeta-edicion">
 
-        <label for="nombre">Nombre del producto:</label>
+        <h2>Información del producto</h2>
 
-        <input type="text"
-               id="nombre"
-               name="nombre"
-               value="{{ producto.nombre }}"
-               required>
+        <p class="descripcion">
+            Actualiza la información del producto seleccionado.
+        </p>
 
-        <button type="submit">Guardar cambios</button>
+        <form method="POST" class="formulario-edicion">
 
-    </form>
+            <div class="campo">
+                <label for="nombre">Nombre del producto</label>
 
-    <p>Stock actual: {{ producto.stock }}</p>
+                <input type="text"
+                       id="nombre"
+                       name="nombre"
+                       value="{{ producto.nombre }}"
+                       required>
+            </div>
 
-    <a href="{{ url_for('inicio') }}">Cancelar y regresar</a>
+            <div class="campo">
+                <label>Identificador del producto</label>
+                <p class="dato-producto">#{{ producto.id }}</p>
+            </div>
+
+            <div class="campo">
+                <label>Stock actual</label>
+
+                <p class="dato-producto">
+                    {{ producto.stock }} unidades
+                </p>
+
+                <small class="descripcion">
+                    Las existencias se modifican mediante
+                    entradas y salidas de inventario.
+                </small>
+            </div>
+
+            <div class="acciones">
+                <button type="submit">Guardar cambios</button>
+
+                <a href="{{ url_for('inicio') }}"
+                   class="btn btn-secundario">
+                    Cancelar
+                </a>
+            </div>
+
+        </form>
+
+    </section>
 
 {% endblock %}
