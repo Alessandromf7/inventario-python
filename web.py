@@ -17,10 +17,32 @@ def inicio():
         productos = conexion.execute(
             "SELECT id, nombre, stock FROM productos ORDER BY id"
         ).fetchall()
+
+        estadisticas = conexion.execute("""
+            SELECT
+                COUNT(*) AS total_productos,
+
+                COALESCE(SUM(stock), 0) AS total_unidades,
+
+                COUNT(CASE
+                    WHEN stock BETWEEN 1 AND 10 THEN 1
+                END) AS stock_bajo,
+
+                COUNT(CASE
+                    WHEN stock = 0 THEN 1
+                END) AS agotados
+
+            FROM productos
+        """).fetchone()
+
     finally:
         conexion.close()
 
-    return render_template("index.html", productos=productos)
+    return render_template(
+        "index.html",
+        productos=productos,
+        estadisticas=estadisticas
+    )
 
 @app.route("/productos/registrar", methods=["POST"])
 def registrar_producto():

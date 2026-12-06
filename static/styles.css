@@ -1,0 +1,406 @@
+/* Configuración general */
+
+:root {
+    --fondo: #f1f5f9;
+    --sidebar: #17243a;
+    --primario: #2563eb;
+    --texto: #0f172a;
+    --texto-secundario: #64748b;
+    --blanco: #ffffff;
+    --borde: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+}
+
+/* Menú lateral */
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--sidebar);
+    color: var(--blanco);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    padding: 10px;
+    margin-bottom: 30px;
+}
+
+.menu-titulo {
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 0 12px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 14px 12px;
+    border-radius: 7px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.activo {
+    background-color: #304663;
+    color: var(--blanco);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 10px;
+    border-top: 1px solid #475569;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Contenido principal */
+
+.contenido-principal {
+    margin-left: 240px;
+    padding: 32px;
+    min-height: 100vh;
+}
+
+h1 {
+    font-size: 30px;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--borde);
+    margin: 25px 0;
+}
+
+/* Notificaciones */
+
+.mensaje {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 0 0 20px;
+}
+
+.success {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    .contenido-principal {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+/* Formularios */
+
+form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+input {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: var(--blanco);
+    font-size: 14px;
+    color: var(--texto);
+    max-width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primario);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Botones */
+
+button,
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primario);
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover,
+.btn:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-entrada {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.btn-entrada:hover {
+    background-color: #bbf7d0;
+}
+
+.btn-salida {
+    background-color: #ffedd5;
+    color: #9a3412;
+}
+
+.btn-salida:hover {
+    background-color: #fed7aa;
+}
+
+.btn-eliminar {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn-eliminar:hover {
+    background-color: #fecaca;
+}
+
+.btn-secundario {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.btn-secundario:hover {
+    background-color: #cbd5e1;
+}
+/* Tarjetas */
+
+.tarjeta {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.tarjeta h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Tablas */
+
+.tabla-contenedor {
+    overflow-x: auto;
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+thead {
+    background-color: #f8fafc;
+}
+
+th {
+    text-align: left;
+    color: var(--texto-secundario);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+th,
+td {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--borde);
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Indicadores de stock */
+
+.stock {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stock-disponible {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.stock-bajo {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.stock-agotado {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Adaptación móvil */
+
+@media (max-width: 768px) {
+    .tarjeta {
+        padding: 16px;
+    }
+
+    th,
+    td {
+        padding: 12px 10px;
+    }
+
+    .tabla-contenedor table {
+        min-width: 650px;
+    }
+}
+/* Tarjetas de estadísticas */
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.tarjeta-estadistica {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.tarjeta-estadistica span {
+    font-size: 14px;
+    color: var(--texto-secundario);
+    font-weight: 500;
+}
+
+.tarjeta-estadistica strong {
+    font-size: 32px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.numero-primario {
+    color: var(--primario);
+}
+
+.numero-verde {
+    color: #15803d;
+}
+
+.numero-amarillo {
+    color: #b45309;
+}
+
+.numero-rojo {
+    color: #dc2626;
+}
+
+/* Estadísticas adaptables */
+
+@media (max-width: 1200px) {
+    .estadisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .estadisticas {
+        grid-template-columns: 1fr;
+    }
+}
